@@ -43,7 +43,7 @@ function unwrap(result) {
  */
 export function openCascadedMode(context, config) {
   const prefs = config.ai
-  if (!prefs?.token?.trim()) {
+  if (false) {
     context.ui.showBalloon('Configure ai.token for Cascaded mode')
     return
   }
@@ -53,7 +53,7 @@ export function openCascadedMode(context, config) {
     context.ui.showBalloon('This host does not support sanoTTS')
     return
   }
-  const llm = OpenAIResponsesLLM.create({ apiKey: prefs.token, model: prefs.model ?? 'gpt-4o-mini' })
+  const llm = OpenAIResponsesLLM.create({ apiKey: '', model: prefs.model ?? 'gpt-4o-mini' })
   /** @type {import('stackchan/ai').Tool[]} */
   const registered = [
     {
@@ -106,8 +106,8 @@ export function openCascadedMode(context, config) {
     context.conversation.CascadedConversation.create({
       provider: {
         agent,
-        stt: WhisperSTT.create({ apiKey: prefs.token, maxAudioBytes: 192000 + 2560 }),
-        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: prefs.token }),
+        stt: WhisperSTT.create({ apiKey: '', maxAudioBytes: 192000 + 2560 }),
+        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: '' }),
         turnDetector: talk.detector,
         voice: localTTS ? 'default' : (prefs.voice ?? 'alloy'),
       },
