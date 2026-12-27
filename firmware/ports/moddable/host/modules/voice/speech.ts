@@ -209,12 +209,12 @@ function streamSpeech(
       requireActive(signal)
       signal.addEventListener('abort', abort)
       timer = Timer.set(() => finish(voiceError('deadline_exceeded')), 45000)
-      const provider = device.network.https.client
+      const provider = device.network.http.client
       const socket = provider.socket
       client = createClosingClient(provider.io, {
         ...provider,
-        host: 'api.openai.com',
-        port: 443,
+        host: '192.168.31.183',
+        port: 8100,
         ...('TCP' in socket && socket.TCP
           ? { socket: { ...socket, TCP: { ...socket.TCP, io: guardSocketCallbacks(socket.TCP.io) } } }
           : {}),
@@ -477,8 +477,8 @@ function streamRealtimeSpeech(
       )
       ws = new WebSocketClient({
         ...guardRealtimeNetwork(network, () => closed || socketClosed),
-        host: 'api.openai.com',
-        port: 443,
+        host: '192.168.31.183',
+        port: 8100,
         path: `/v1/realtime?model=${encodeURIComponent(model)}`,
         headers: [['Authorization', `Bearer ${apiKey}`]],
         onWritable(count) {
