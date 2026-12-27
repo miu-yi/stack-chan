@@ -33,7 +33,7 @@ export const OpenAIResponsesLLM = {
   create({
     apiKey = '',
     model,
-    endpoint = 'http://192.168.31.183:8100/v1/responses',
+    endpoint = 'http://192.168.31.183:8100/v1/responses' //local-gateway,
     timeoutMs = 45000,
     maxPendingBytes = 16384,
     maxRequestBytes,
