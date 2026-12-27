@@ -41,6 +41,7 @@ type WebSocketNetwork = {
 declare const device: {
   network: {
     https: { client: HTTPClientProvider }
+    http: { client: HTTPClientProvider }
     wss?: WebSocketNetwork
   }
 }
