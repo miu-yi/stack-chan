@@ -107,7 +107,7 @@ export function openCascadedMode(context, config) {
       provider: {
         agent,
         stt: WhisperSTT.create({ apiKey: '', maxAudioBytes: 192000 + 2560 }),
-        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: '' }),
+        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: '', model: 'tts-1' }),
         turnDetector: talk.detector,
         voice: localTTS ? 'default' : (prefs.voice ?? 'alloy'),
       },
