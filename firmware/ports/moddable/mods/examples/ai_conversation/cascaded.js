@@ -1,6 +1,6 @@
 import { Emotion, EmotionNames, emotionFromName } from 'face-state'
 import * as Piu from 'piu/MC'
-import { Agent, adaptRobotCamera, OpenAIResponsesLLM, ToolSet, Vision } from 'stackchan/ai'
+import { Agent, adaptRobotCamera, ChatCompletionsLLM, OpenAIResponsesLLM, ToolSet, Vision } from 'stackchan/ai'
 import { getLocalTTS } from 'stackchan/voice'
 import { OpenAISpeechTTS, WhisperSTT } from 'stackchan/voice/speech'
 
@@ -53,7 +53,7 @@ export function openCascadedMode(context, config) {
     context.ui.showBalloon('This host does not support sanoTTS')
     return
   }
-  const llm = OpenAIResponsesLLM.create({ apiKey: '', model: prefs.model ?? 'gpt-4o-mini' })
+  const llm = ChatCompletionsLLM.create({ apiKey: '', model: 'gpt-4o-mini', endpoint: 'http://192.168.31.183:8080/v1/chat/completions' })
   /** @type {import('stackchan/ai').Tool[]} */
   const registered = [
     {
