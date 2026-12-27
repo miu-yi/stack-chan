@@ -14,6 +14,9 @@ declare const device: {
     https: {
       client: HTTPClientProvider
     }
+    http: {
+      client: HTTPClientProvider
+    }
   }
 }
 
@@ -83,10 +86,12 @@ async function postMultipart(
     signal?.addEventListener('abort', abort)
     deadline = Timer.set(() => fail(new Error('speech request timed out')), 30000)
     try {
-      client = createClosingClient(device.network.https.client.io, {
-        ...device.network.https.client,
+      const secure = endpoint.protocol === 'https:'
+      const provider = secure ? device.network.https.client : device.network.http.client
+      client = createClosingClient(provider.io, {
+        ...provider,
         host: endpoint.hostname,
-        port: endpoint.port ? Number(endpoint.port) : 443,
+        port: endpoint.port ? Number(endpoint.port) : (secure ? 443 : 80),
         onError(error) {
           fail(error ?? new Error('network error'))
         },
@@ -171,7 +176,7 @@ export default class STT {
         'Content-Type: application/octet-stream\r\n\r\n'
       const footer = `\r\n--${boundary}--\r\n`
       const response = await postMultipart(
-        'https://api.openai.com/v1/audio/transcriptions',
+        'http://192.168.31.183:8100/v1/audio/transcriptions',
         new Headers([
           ['Content-Type', `multipart/form-data; boundary=${boundary}`],
           ['Authorization', `Bearer ${this.apiKey}`],
