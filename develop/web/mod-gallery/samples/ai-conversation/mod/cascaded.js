@@ -1,6 +1,6 @@
 import { Emotion, EmotionNames, emotionFromName } from 'face-state'
 import * as Piu from 'piu/MC'
-import { Agent, adaptRobotCamera, OpenAIResponsesLLM, ToolSet, Vision } from 'stackchan/ai'
+import { Agent, adaptRobotCamera, ChatCompletionsLLM, OpenAIResponsesLLM, ToolSet, Vision } from 'stackchan/ai'
 import { getLocalTTS } from 'stackchan/voice'
 import { OpenAISpeechTTS, WhisperSTT } from 'stackchan/voice/speech'
 
@@ -43,7 +43,7 @@ function unwrap(result) {
  */
 export function openCascadedMode(context, config) {
   const prefs = config.ai
-  if (!prefs?.token?.trim()) {
+  if (false) {
     context.ui.showBalloon('Configure ai.token for Cascaded mode')
     return
   }
@@ -53,7 +53,7 @@ export function openCascadedMode(context, config) {
     context.ui.showBalloon('This host does not support sanoTTS')
     return
   }
-  const llm = OpenAIResponsesLLM.create({ apiKey: prefs.token, model: prefs.model ?? 'gpt-4o-mini' })
+  const llm = ChatCompletionsLLM.create({ apiKey: '', model: 'gpt-4o-mini', endpoint: 'http://192.168.31.183:8080/v1/chat/completions' })
   /** @type {import('stackchan/ai').Tool[]} */
   const registered = [
     {
@@ -106,8 +106,8 @@ export function openCascadedMode(context, config) {
     context.conversation.CascadedConversation.create({
       provider: {
         agent,
-        stt: WhisperSTT.create({ apiKey: prefs.token, maxAudioBytes: 192000 + 2560 }),
-        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: prefs.token }),
+        stt: WhisperSTT.create({ apiKey: '', maxAudioBytes: 192000 + 2560 }),
+        tts: localTTS?.tts ?? OpenAISpeechTTS.create({ apiKey: '', model: 'tts-1' }),
         turnDetector: talk.detector,
         voice: localTTS ? 'default' : (prefs.voice ?? 'alloy'),
       },
